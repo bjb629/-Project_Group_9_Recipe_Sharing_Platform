@@ -5,6 +5,10 @@ const recipes = [
         image: "images/pancakes.jpg",
         rating: 4.8,
         mealType: "Breakfast",
+        cuisine: "American",
+        cookTime: 20,
+        difficulty: "Easy",
+        dietary: ["Vegetarian"],
         ingredients: "eggs, milk, flour, sugar"
     },
     {
@@ -13,6 +17,10 @@ const recipes = [
         image: "images/pasta.jpg",
         rating: 4.9,
         mealType: "Dinner",
+        cuisine: "Italian",
+        cookTime: 30,
+        difficulty: "Medium",
+        dietary: ["Vegetarian"],
         ingredients: "pasta, garlic, cream, cheese, salt, pepper"
     },
     {
@@ -21,6 +29,10 @@ const recipes = [
         image: "images/cookies.jpeg",
         rating: 4.7,
         mealType: "Dessert",
+        cuisine: "American",
+        cookTime: 25,
+        difficulty: "Easy",
+        dietary: ["Vegetarian"],
         ingredients: "chocolate chips, flour, eggs, sugar"
     },
     {
@@ -29,6 +41,10 @@ const recipes = [
         image: "images/salad.jpg",
         rating: 4.6,
         mealType: "Lunch",
+        cuisine: "American",
+        cookTime: 15,
+        difficulty: "Easy",
+        dietary: ["Gluten-Free"],
         ingredients: "chicken, celery, mayonnaise, almonds"
     },
     {
@@ -37,6 +53,10 @@ const recipes = [
         image: "images/french-toast.jpg",
         rating: 4.8,
         mealType: "Breakfast",
+        cuisine: "American",
+        cookTime: 15,
+        difficulty: "Easy",
+        dietary: ["Vegetarian"],
         ingredients: "bread, eggs, milk, cinnamon"
     },
     {
@@ -45,15 +65,16 @@ const recipes = [
         image: "images/chicken-burger.jpg",
         rating: 4.5,
         mealType: "Dinner",
+        cuisine: "American",
+        cookTime: 35,
+        difficulty: "Medium",
+        dietary: [],
         ingredients: "buns, chicken, mayo, pickles, lettuce"
     }
 ];
 
-// current search and category selections
-let currentSearch = "";
 let currentCategory = "All";
 
-// display recipe cards
 function displayRecipes(recipeList) {
     const recipeContainer =
         document.getElementById("recipeContainer");
@@ -88,13 +109,7 @@ function displayRecipes(recipeList) {
     });
 }
 
-// search recipes by matching words
 function searchRecipes() {
-    const searchInput =
-        document.getElementById("searchInput");
-
-    currentSearch = searchInput.value.toLowerCase().trim();
-
     filterRecipes();
 }
 
@@ -105,20 +120,117 @@ function filterCategory(category) {
 }
 
 function filterRecipes() {
+    const searchInput =
+        document.getElementById("searchInput").value.toLowerCase().trim();
+
+    const ingredient =
+        document.getElementById("ingredientFilter").value.toLowerCase().trim();
+
+    const cuisine =
+        document.getElementById("cuisineFilter").value;
+
+    const mealType =
+        document.getElementById("mealTypeFilter").value;
+
+    const dietary =
+        document.getElementById("dietaryFilter").value;
+
+    const difficulty =
+        document.getElementById("difficultyFilter").value;
+
+    const cookingTime =
+        document.getElementById("cookingTimeFilter").value;
+
+    const rating =
+        document.getElementById("ratingFilter").value;
+
     const filteredRecipes = recipes.filter(function(recipe) {
+
         const matchesSearch =
-            recipe.title.toLowerCase().includes(currentSearch) ||
-            recipe.ingredients.toLowerCase().includes(currentSearch);
+            recipe.title.toLowerCase().includes(searchInput) ||
+            recipe.ingredients.toLowerCase().includes(searchInput);
 
-        const matchesCategory =
-            currentCategory === "All" ||
-            recipe.mealType === currentCategory;
+        const matchesIngredient =
+            recipe.ingredients.toLowerCase().includes(ingredient);
 
-        return matchesSearch && matchesCategory;
+        const matchesCuisine =
+            cuisine === "" || recipe.cuisine === cuisine;
+
+        const matchesMealType =
+            (mealType === "" || recipe.mealType === mealType) &&
+            (currentCategory === "All" ||
+                recipe.mealType === currentCategory);
+
+        const matchesDietary =
+            dietary === "" ||
+            recipe.dietary.includes(dietary);
+
+        const matchesDifficulty =
+            difficulty === "" || recipe.difficulty === difficulty;
+
+        const matchesCookingTime =
+            cookingTime === "" ||
+            recipe.cookTime <= Number(cookingTime);
+
+        const matchesRating =
+            rating === "" || recipe.rating >= Number(rating);
+
+        return matchesSearch &&
+            matchesIngredient &&
+            matchesCuisine &&
+            matchesMealType &&
+            matchesDietary &&
+            matchesDifficulty &&
+            matchesCookingTime &&
+            matchesRating;
     });
 
     displayRecipes(filteredRecipes);
 }
+
+function updateSuggestions() {
+    const searchInput =
+        document.getElementById("searchInput").value.toLowerCase().trim();
+
+    const suggestions =
+        document.getElementById("recipeSuggestions");
+
+    suggestions.innerHTML = "";
+
+    if (searchInput === "") {
+        return;
+    }
+
+    recipes.forEach(function(recipe) {
+        if (recipe.title.toLowerCase().includes(searchInput)) {
+            const option = document.createElement("option");
+
+            option.value = recipe.title;
+
+            suggestions.appendChild(option);
+        }
+    });
+}
+
+function clearFilters() {
+    document.getElementById("searchInput").value = "";
+    document.getElementById("ingredientFilter").value = "";
+    document.getElementById("cuisineFilter").value = "";
+    document.getElementById("mealTypeFilter").value = "";
+    document.getElementById("dietaryFilter").value = "";
+    document.getElementById("difficultyFilter").value = "";
+    document.getElementById("cookingTimeFilter").value = "";
+    document.getElementById("ratingFilter").value = "";
+
+    currentCategory = "All";
+
+    filterRecipes();
+}
+
+document.getElementById("searchInput").addEventListener(
+    "input",
+    updateSuggestions
+);
 
 document.getElementById("searchInput").addEventListener(
     "keydown",
@@ -126,6 +238,17 @@ document.getElementById("searchInput").addEventListener(
         if (event.key === "Enter") {
             searchRecipes();
         }
+    }
+);
+
+document.getElementById("ingredientFilter").addEventListener(
+    "input",
+    filterRecipes
+);
+
+document.querySelectorAll(".filter-group select").forEach(
+    function(filter) {
+        filter.addEventListener("change", filterRecipes);
     }
 );
 

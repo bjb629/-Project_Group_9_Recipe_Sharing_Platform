@@ -40,10 +40,93 @@
                         type="text"
                         id="searchInput"
                         placeholder="Find a new recipe"
+                        list="recipeSuggestions"
                     >
+                    <datalist id="recipeSuggestions"></datalist>
                     <button onclick="searchRecipes()">
                         Search
                     </button>
+                </div>
+
+                <div class="filter-container">
+                    <div class="filter-group">
+                        <label for="ingredientFilter">Ingredient:</label>
+                        <input
+                            type="text"
+                            id="ingredientFilter"
+                            placeholder="Enter an ingredient"
+                        >
+                    </div>
+
+                    <div class="filter-group">
+                        <label for="cuisineFilter">Cuisine:</label>
+                        <select id="cuisineFilter">
+                            <option value="">All Cuisines</option>
+                            <option value="American">American</option>
+                            <option value="Italian">Italian</option>
+                            <option value="Mexican">Mexican</option>
+                            <option value="Chinese">Chinese</option>
+                            <option value="Japanese">Japanese</option>
+                            <option value="Indian">Indian</option>
+                            <option value="Mediterranean">Mediterranean</option>
+                        </select>
+                    </div>
+
+                    <div class="filter-group">
+                        <label for="mealTypeFilter">Meal Type:</label>
+                        <select id="mealTypeFilter">
+                            <option value="">All Meal Types</option>
+                            <option value="Breakfast">Breakfast</option>
+                            <option value="Lunch">Lunch</option>
+                            <option value="Dinner">Dinner</option>
+                            <option value="Dessert">Dessert</option>
+                        </select>
+                    </div>
+
+                    <div class="filter-group">
+                        <label for="dietaryFilter">Dietary Restriction:</label>
+                        <select id="dietaryFilter">
+                            <option value="">All Dietary Options</option>
+                            <option value="Vegetarian">Vegetarian</option>
+                            <option value="Vegan">Vegan</option>
+                            <option value="Gluten-Free">Gluten-Free</option>
+                            <option value="Dairy-Free">Dairy-Free</option>
+                        </select>
+                    </div>
+
+                    <div class="filter-group">
+                        <label for="difficultyFilter">Difficulty:</label>
+                        <select id="difficultyFilter">
+                            <option value="">All Difficulties</option>
+                            <option value="Easy">Easy</option>
+                            <option value="Medium">Medium</option>
+                            <option value="Hard">Hard</option>
+                        </select>
+                    </div>
+
+                    <div class="filter-group">
+                        <label for="cookingTimeFilter">Cooking Time:</label>
+                        <select id="cookingTimeFilter">
+                            <option value="">Any Cooking Time</option>
+                            <option value="15">15 minutes or less</option>
+                            <option value="30">30 minutes or less</option>
+                            <option value="60">60 minutes or less</option>
+                        </select>
+                    </div>
+
+                    <div class="filter-group">
+                        <label for="ratingFilter">Minimum Rating:</label>
+                        <select id="ratingFilter">
+                            <option value="">Any Rating</option>
+                            <option value="3">3+ Stars</option>
+                            <option value="4">4+ Stars</option>
+                            <option value="4.5">4.5+ Stars</option>
+                        </select>
+                    </div>
+
+                    <button onclick="filterRecipes()">Apply Filters</button>
+                    <button onclick="clearFilters()">Clear Filters</button>
+
                 </div>
             </div>
 
