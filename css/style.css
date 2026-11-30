@@ -154,6 +154,25 @@ body {
 .category-links button:hover {
     background-color: #302f20;
     color: white;
+
+    .category-links button.active {
+    background-color: #302f20;
+    color: white;
+    border-color: #302f20;
+}
+
+.category-links button:focus-visible {
+    outline: 3px solid #777044;
+    outline-offset: 3px;
+}
+
+#recipeCount {
+    color: #302f20;
+    font-weight: bold;
+    margin: 10px 0;
+}
+
+
 }
 
 .popular-recipes {
@@ -203,6 +222,7 @@ body {
 
 #searchMessage {
     color: #777044;
+    margin: 10px 0 20px;
 }
 
 footer {

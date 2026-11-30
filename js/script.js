@@ -79,10 +79,15 @@ function displayRecipes(recipeList) {
     const recipeContainer =
         document.getElementById("recipeContainer");
 
-    const searchMessage =
-        document.getElementById("searchMessage");
+  const searchMessage =
+    document.getElementById("searchMessage");
 
-    recipeContainer.innerHTML = "";
+const recipeCount =
+    document.getElementById("recipeCount");
+
+recipeContainer.innerHTML = "";
+
+recipeCount.textContent = `Showing ${recipeList.length} recipe${recipeList.length === 1 ? "" : "s"}.`;
 
     if (recipeList.length === 0) {
         searchMessage.textContent = "No recipes found.";
@@ -116,7 +121,18 @@ function searchRecipes() {
 function filterCategory(category) {
     currentCategory = category;
 
+    updateCategoryButtons();
+
     filterRecipes();
+}
+
+function updateCategoryButtons() {
+    document.querySelectorAll(".category-button").forEach(function(button) {
+        const isActive = button.dataset.category === currentCategory;
+
+        button.classList.toggle("active", isActive);
+        button.setAttribute("aria-pressed", isActive);
+    });
 }
 
 function filterRecipes() {
@@ -224,7 +240,9 @@ function clearFilters() {
 
     currentCategory = "All";
 
-    filterRecipes();
+updateCategoryButtons();
+
+filterRecipes();
 }
 
 document.getElementById("searchInput").addEventListener(
