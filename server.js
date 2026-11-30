@@ -26,10 +26,70 @@ app.post("/api/recipes", (req, res) => {
         });
     }
 
-    res.status(201).json({
-        message: "Recipe received successfully!",
-        recipe: recipe
-    });
+    if (!Number.isInteger(recipe.cookTime) || recipe.cookTime <= 0) {
+        return res.status(400).json({
+            message: "Cooking time must be greater than 0."
+        });
+    }
+
+    try {
+        const saveRecipe = db.transaction(function() {
+            const result = db.prepare(`
+                INSERT INTO recipes (title, meal_type)
+                VALUES (?, ?)
+            `).run(recipe.title, recipe.mealType);
+
+            const recipeId = result.lastInsertRowid;
+
+            db.prepare(`
+                INSERT INTO recipe_details
+                (recipe_id, ingredients, instructions,
+                cooking_time_minutes, difficulty)
+                VALUES (?, ?, ?, ?, ?)
+            `).run(
+                recipeId,
+                recipe.ingredients,
+                recipe.instructions,
+                recipe.cookTime,
+                recipe.difficulty
+            );
+
+            if (Array.isArray(recipe.dietary)) {
+                recipe.dietary.forEach(function(tag) {
+                    db.prepare(`
+                        INSERT OR IGNORE INTO dietary_tags (name)
+                        VALUES (?)
+                    `).run(tag);
+
+                    const dietaryTag = db.prepare(`
+                        SELECT id FROM dietary_tags WHERE name = ?
+                    `).get(tag);
+
+                    db.prepare(`
+                        INSERT OR IGNORE INTO recipe_dietary_tags
+                        (recipe_id, tag_id)
+                        VALUES (?, ?)
+                    `).run(recipeId, dietaryTag.id);
+                });
+            }
+
+            return recipeId;
+        });
+
+        const recipeId = saveRecipe();
+
+        res.status(201).json({
+            message: "Recipe submitted successfully!",
+            recipeId: recipeId
+        });
+
+    } catch (error) {
+        console.error(error);
+
+        res.status(500).json({
+            message: "Unable to save recipe."
+        });
+    }
 });
 
 // Get recipe details
