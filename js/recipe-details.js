@@ -27,11 +27,12 @@ async function loadRecipe() {
         const recipe = await response.json();
 
         document.getElementById("recipeTitle").textContent =
-            recipe.title;
+    recipe.title;
 
-        await loadRatings();
+await loadRatings();
+await loadComments();
 
-        const recipeImage = document.getElementById("recipeImage");
+const recipeImage = document.getElementById("recipeImage");
 
         recipeImage.src = recipe.image;
         recipeImage.alt = recipe.title;
@@ -138,7 +139,7 @@ document.getElementById("submitRating").addEventListener("click", async function
         });
 
         await loadRatings();
-        await loadComments();
+        
 
     } catch (error) {
         ratingMessage.textContent = "Unable to submit rating.";
