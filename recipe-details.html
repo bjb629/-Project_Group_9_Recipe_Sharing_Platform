@@ -27,6 +27,7 @@
                 <li><a href="index.html">Browse Recipes</a></li>
                 <li><a href="submit-recipe.html">Submit Recipe</a></li>
                 <li><a href="profile.html">My Profile</a></li>
+                <li><a href="favorites.html">Favorites</a></li>
             </ul>
         </nav>
 
@@ -44,10 +45,13 @@
 
         <section id="recipeDetails" hidden>
 
-            <div class="recipe-heading">
-                <h1 id="recipeTitle"></h1>
-                <p id="recipeRating"></p>
-            </div>
+           <div class="recipe-heading">
+    <h1 id="recipeTitle"></h1>
+    <p id="recipeRating"></p>
+
+    <button type="button" id="saveFavorite">Save to Favorites</button>
+    <p id="favoriteMessage"></p>
+</div>
 
             <img id="recipeImage" src="" alt="" class="details-image">
 
@@ -76,6 +80,36 @@
                 <h2>Instructions</h2>
                 <p id="recipeInstructions"></p>
             </section>
+
+<section class="recipe-section">
+    <h2>Rate This Recipe</h2>
+
+    <div id="starRating">
+        <button type="button" class="star" data-rating="1">★</button>
+        <button type="button" class="star" data-rating="2">★</button>
+        <button type="button" class="star" data-rating="3">★</button>
+        <button type="button" class="star" data-rating="4">★</button>
+        <button type="button" class="star" data-rating="5">★</button>
+    </div>
+
+    <button type="button" id="submitRating">Submit Rating</button>
+
+    <p id="ratingMessage"></p>
+</section>
+
+<section class="recipe-section">
+    <h2>Comments</h2>
+
+    <textarea id="commentInput" placeholder="Leave a comment..."></textarea>
+
+    <button type="button" id="submitComment">Post Comment</button>
+
+    <p id="commentMessage"></p>
+
+    <div id="commentsList"></div>
+</section>
+
+
 
         </section>
 

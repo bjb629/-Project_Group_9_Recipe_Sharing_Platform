@@ -52,7 +52,49 @@ db.exec(`
     );
 `);
 
-// Create an index for faster recipe searches
+db.exec(`
+    CREATE TABLE IF NOT EXISTS recipe_ratings (
+        id INTEGER PRIMARY KEY AUTOINCREMENT,
+        recipe_id INTEGER NOT NULL,
+        rating INTEGER NOT NULL CHECK (rating BETWEEN 1 AND 5),
+        FOREIGN KEY (recipe_id)
+            REFERENCES recipes(id)
+            ON DELETE CASCADE
+    );
+`);
+
+
+db.exec(`
+    CREATE TABLE IF NOT EXISTS recipe_comments (
+        id INTEGER PRIMARY KEY AUTOINCREMENT,
+        recipe_id INTEGER NOT NULL,
+        parent_id INTEGER,
+        comment TEXT NOT NULL,
+        created_at DATETIME DEFAULT CURRENT_TIMESTAMP,
+        FOREIGN KEY (recipe_id)
+            REFERENCES recipes(id)
+            ON DELETE CASCADE,
+        FOREIGN KEY (parent_id)
+            REFERENCES recipe_comments(id)
+            ON DELETE CASCADE
+    );
+`);
+
+
+db.exec(`
+    CREATE TABLE IF NOT EXISTS favorite_recipes (
+        id INTEGER PRIMARY KEY AUTOINCREMENT,
+        recipe_id INTEGER NOT NULL UNIQUE,
+        FOREIGN KEY (recipe_id)
+            REFERENCES recipes(id)
+            ON DELETE CASCADE
+    );
+`);
+
+
+
+
+
 db.exec(`
     CREATE INDEX IF NOT EXISTS idx_recipe_title
     ON recipes(title);
@@ -61,5 +103,5 @@ db.exec(`
 console.log("Recipe database initialized successfully!");
 console.log("Database tables created successfully.");
 
-// Close database connection
+
 db.close();

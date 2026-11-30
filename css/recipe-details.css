@@ -91,3 +91,113 @@
     }
 
 }
+
+/* Recipe star rating */
+#starRating {
+    display: flex;
+    gap: 8px;
+    margin: 15px 0;
+}
+
+.star {
+    background: none;
+    border: none;
+    font-size: 35px;
+    color: #ccc;
+    cursor: pointer;
+}
+
+.star.selected {
+    color: #d6bb80;
+}
+
+#submitRating {
+    background-color: #777044;
+    color: white;
+    border: none;
+    padding: 10px 20px;
+    border-radius: 5px;
+    cursor: pointer;
+}
+
+#submitRating:hover {
+    background-color: #302f20;
+}
+
+#ratingMessage {
+    margin-top: 10px;
+    color: #777044;
+}
+
+
+#commentInput {
+    width: 100%;
+    min-height: 100px;
+    padding: 12px;
+    border: 1px solid #ccc;
+    border-radius: 5px;
+    font-family: inherit;
+    resize: vertical;
+    box-sizing: border-box;
+}
+
+#submitComment {
+    background-color: #777044;
+    color: white;
+    border: none;
+    padding: 10px 20px;
+    border-radius: 5px;
+    cursor: pointer;
+    margin-top: 10px;
+}
+
+#submitComment:hover {
+    background-color: #302f20;
+}
+
+#commentMessage {
+    color: #777044;
+    margin-top: 10px;
+}
+
+.comment {
+    background-color: #e5e4d8;
+    padding: 15px;
+    margin-top: 15px;
+    border-radius: 8px;
+    overflow-wrap: break-word;
+}
+
+.reply-button {
+    background: none;
+    border: none;
+    color: #777044;
+    cursor: pointer;
+    text-decoration: underline;
+}
+
+.replies {
+    margin-left: 20px;
+    padding-left: 15px;
+    border-left: 2px solid #d6bb80;
+}
+
+
+#saveFavorite {
+    background-color: #777044;
+    color: white;
+    border: none;
+    padding: 10px 20px;
+    border-radius: 5px;
+    cursor: pointer;
+    margin-top: 10px;
+}
+
+#saveFavorite:hover {
+    background-color: #302f20;
+}
+
+#favoriteMessage {
+    color: #777044;
+    margin-top: 10px;
+}

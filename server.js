@@ -1,9 +1,12 @@
 
 const express = require("express");
 const path = require("path");
+const Database = require("better-sqlite3");
 
 const app = express();
 const PORT = 3000;
+const db = new Database(path.join(__dirname, "database", "recipes.db"));
+db.pragma("foreign_keys = ON");
 
 app.use(express.json());
 app.use(express.urlencoded({ extended: true }));
@@ -26,6 +29,194 @@ app.post("/api/recipes", (req, res) => {
     res.status(201).json({
         message: "Recipe received successfully!",
         recipe: recipe
+    });
+});
+
+// Get recipe details
+app.get("/api/recipes/:id", (req, res) => {
+    const recipeId = req.params.id;
+
+    const recipe = db.prepare(`
+        SELECT recipes.*, recipe_details.*
+        FROM recipes
+        JOIN recipe_details
+        ON recipes.id = recipe_details.recipe_id
+        WHERE recipes.id = ?
+    `).get(recipeId);
+
+    if (!recipe) {
+        return res.status(404).json({
+            message: "Recipe not found."
+        });
+    }
+
+    res.json(recipe);
+});
+
+
+
+// Submit a recipe rating
+app.post("/api/recipes/:id/ratings", (req, res) => {
+    const recipeId = req.params.id;
+    const rating = req.body.rating;
+
+    if (!Number.isInteger(rating) || rating < 1 || rating > 5) {
+        return res.status(400).json({
+            message: "Rating must be between 1 and 5."
+        });
+    }
+
+    const recipe = db.prepare(
+        "SELECT id FROM recipes WHERE id = ?"
+    ).get(recipeId);
+
+    if (!recipe) {
+        return res.status(404).json({
+            message: "Recipe not found."
+        });
+    }
+
+    db.prepare(
+        "INSERT INTO recipe_ratings (recipe_id, rating) VALUES (?, ?)"
+    ).run(recipeId, rating);
+
+    db.prepare(`
+        UPDATE recipes
+        SET rating = (
+            SELECT AVG(rating)
+            FROM recipe_ratings
+            WHERE recipe_id = ?
+        )
+        WHERE id = ?
+    `).run(recipeId, recipeId);
+
+    res.status(201).json({
+        message: "Rating submitted successfully!"
+    });
+});
+
+
+// Get recipe ratings
+app.get("/api/recipes/:id/ratings", (req, res) => {
+    const recipeId = req.params.id;
+
+    const ratings = db.prepare(`
+        SELECT AVG(rating) AS average_rating,
+               COUNT(*) AS review_count
+        FROM recipe_ratings
+        WHERE recipe_id = ?
+    `).get(recipeId);
+
+    res.json(ratings);
+});
+
+
+app.get("/api/recipes/:id/comments", (req, res) => {
+    const recipeId = req.params.id;
+
+    const comments = db.prepare(`
+        SELECT *
+        FROM recipe_comments
+        WHERE recipe_id = ?
+        ORDER BY id ASC
+    `).all(recipeId);
+
+    res.json(comments);
+});
+
+
+app.post("/api/recipes/:id/comments", (req, res) => {
+    const recipeId = req.params.id;
+    const comment = req.body.comment;
+    const parentId = req.body.parent_id || null;
+
+    if (typeof comment !== "string" || !comment.trim()) {
+        return res.status(400).json({
+            message: "Please enter a comment."
+        });
+    }
+
+    const recipe = db.prepare(
+        "SELECT id FROM recipes WHERE id = ?"
+    ).get(recipeId);
+
+    if (!recipe) {
+        return res.status(404).json({
+            message: "Recipe not found."
+        });
+    }
+
+    if (parentId !== null) {
+        const parent = db.prepare(`
+            SELECT id FROM recipe_comments
+            WHERE id = ? AND recipe_id = ?
+        `).get(parentId, recipeId);
+
+        if (!parent) {
+            return res.status(400).json({
+                message: "Comment not found."
+            });
+        }
+    }
+
+    db.prepare(`
+        INSERT INTO recipe_comments
+        (recipe_id, parent_id, comment)
+        VALUES (?, ?, ?)
+    `).run(recipeId, parentId, comment.trim());
+
+    res.status(201).json({
+        message: "Comment posted successfully!"
+    });
+});
+
+
+app.get("/api/favorites", (req, res) => {
+    const favorites = db.prepare(`
+        SELECT recipes.*
+        FROM favorite_recipes
+        JOIN recipes
+        ON favorite_recipes.recipe_id = recipes.id
+    `).all();
+
+    res.json(favorites);
+});
+
+
+app.post("/api/favorites/:id", (req, res) => {
+    const recipeId = req.params.id;
+
+    const recipe = db.prepare(
+        "SELECT id FROM recipes WHERE id = ?"
+    ).get(recipeId);
+
+    if (!recipe) {
+        return res.status(404).json({
+            message: "Recipe not found."
+        });
+    }
+
+    db.prepare(`
+        INSERT OR IGNORE INTO favorite_recipes (recipe_id)
+        VALUES (?)
+    `).run(recipeId);
+
+    res.json({
+        message: "Recipe saved to favorites!"
+    });
+});
+
+
+app.delete("/api/favorites/:id", (req, res) => {
+    const recipeId = req.params.id;
+
+    db.prepare(`
+        DELETE FROM favorite_recipes
+        WHERE recipe_id = ?
+    `).run(recipeId);
+
+    res.json({
+        message: "Recipe removed from favorites."
     });
 });
 
