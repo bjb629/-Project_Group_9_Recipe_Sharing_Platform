@@ -1,4 +1,3 @@
-
 const express = require("express");
 const path = require("path");
 const Database = require("better-sqlite3");
@@ -90,6 +89,38 @@ app.post("/api/recipes", (req, res) => {
             message: "Unable to save recipe."
         });
     }
+});
+
+app.get("/api/recipes", (req, res) => {
+    const recipes = db.prepare(`
+        SELECT
+            recipes.id,
+            recipes.title,
+            recipes.image,
+            recipes.rating,
+            recipes.meal_type AS mealType,
+            COALESCE(recipes.cuisine, '') AS cuisine,
+            recipe_details.ingredients,
+            recipe_details.cooking_time_minutes AS cookTime,
+            recipe_details.difficulty
+        FROM recipes
+        JOIN recipe_details
+        ON recipes.id = recipe_details.recipe_id
+    `).all();
+
+    recipes.forEach(function(recipe) {
+        recipe.dietary = db.prepare(`
+            SELECT dietary_tags.name
+            FROM recipe_dietary_tags
+            JOIN dietary_tags
+            ON recipe_dietary_tags.tag_id = dietary_tags.id
+            WHERE recipe_dietary_tags.recipe_id = ?
+        `).all(recipe.id).map(function(tag) {
+            return tag.name;
+        });
+    });
+
+    res.json(recipes);
 });
 
 // Get recipe details

@@ -13,18 +13,6 @@ const db = new Database(
     path.join(__dirname, "database", "recipes.db")
 );
 
-
-const existingRecipes = db.prepare(
-    "SELECT COUNT(*) AS count FROM recipes"
-).get();
-
-if (existingRecipes.count > 0) {
-    console.log("Sample recipes already exist. No duplicates added.");
-    db.close();
-    process.exit();
-}
-
-
 const insertRecipe = db.prepare(`
     INSERT INTO recipes
     (title, image, rating, meal_type)
@@ -104,20 +92,27 @@ const recipes = [
 
 const seedRecipes = db.transaction(function() {
     recipes.forEach(function(recipe) {
-        const result = insertRecipe.run(
-            recipe.title,
-            recipe.image,
-            recipe.rating,
-            recipe.mealType
-        );
 
-        insertDetails.run(
-            result.lastInsertRowid,
-            recipe.ingredients,
-            recipe.instructions,
-            recipe.cookingTime,
-            recipe.difficulty
-        );
+        const existingRecipe = db.prepare(
+            "SELECT id FROM recipes WHERE title = ?"
+        ).get(recipe.title);
+
+        if (!existingRecipe) {
+            const result = insertRecipe.run(
+                recipe.title,
+                recipe.image,
+                recipe.rating,
+                recipe.mealType
+            );
+
+            insertDetails.run(
+                result.lastInsertRowid,
+                recipe.ingredients,
+                recipe.instructions,
+                recipe.cookingTime,
+                recipe.difficulty
+            );
+        }
     });
 });
 

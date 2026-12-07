@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Browse Recipes | Food Swap</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Courgette&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body>
+
+    <header class="header">
+
+        <nav class="navbar">
+            <h2 class="nav-title">Food Swap</h2>
+
+            <ul class="nav-links">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="recipes.html">Browse Recipes</a></li>
+                <li><a href="submit-recipe.html">Submit Recipe</a></li>
+                <li><a href="favorites.html">Favorites</a></li>
+                <li><a href="profile.html">My Profile</a></li>
+            </ul>
+        </nav>
+
+        <section class="hero">
+
+            <div class="hero-content">
+
+                <div class="hero-title">
+                    <h1>Browse Recipes</h1>
+                    <p>Find something delicious to make!</p>
+                </div>
+
+                <div class="search-container">
+                    <input
+                        type="text"
+                        id="searchInput"
+                        placeholder="Find a recipe"
+                        list="recipeSuggestions"
+                    >
+
+                    <datalist id="recipeSuggestions"></datalist>
+
+                    <button onclick="searchRecipes()">
+                        Search
+                    </button>
+                </div>
+
+                <div class="filter-container">
+
+                    <div class="filter-group">
+                        <label for="ingredientFilter">Ingredient:</label>
+                        <input
+                            type="text"
+                            id="ingredientFilter"
+                            placeholder="Enter an ingredient"
+                        >
+                    </div>
+
+                    <div class="filter-group">
+                        <label for="cuisineFilter">Cuisine:</label>
+                        <select id="cuisineFilter">
+                            <option value="">All Cuisines</option>
+                            <option value="American">American</option>
+                            <option value="Italian">Italian</option>
+                            <option value="Mexican">Mexican</option>
+                            <option value="Chinese">Chinese</option>
+                            <option value="Japanese">Japanese</option>
+                            <option value="Indian">Indian</option>
+                            <option value="Mediterranean">Mediterranean</option>
+                        </select>
+                    </div>
+
+                    <div class="filter-group">
+                        <label for="mealTypeFilter">Meal Type:</label>
+                        <select id="mealTypeFilter">
+                            <option value="">All Meal Types</option>
+                            <option value="Breakfast">Breakfast</option>
+                            <option value="Lunch">Lunch</option>
+                            <option value="Dinner">Dinner</option>
+                            <option value="Dessert">Dessert</option>
+                        </select>
+                    </div>
+
+                    <div class="filter-group">
+                        <label for="dietaryFilter">Dietary Restriction:</label>
+                        <select id="dietaryFilter">
+                            <option value="">All Dietary Options</option>
+                            <option value="Vegetarian">Vegetarian</option>
+                            <option value="Vegan">Vegan</option>
+                            <option value="Gluten-Free">Gluten-Free</option>
+                            <option value="Dairy-Free">Dairy-Free</option>
+                        </select>
+                    </div>
+
+                    <div class="filter-group">
+                        <label for="difficultyFilter">Difficulty:</label>
+                        <select id="difficultyFilter">
+                            <option value="">All Difficulties</option>
+                            <option value="Easy">Easy</option>
+                            <option value="Medium">Medium</option>
+                            <option value="Hard">Hard</option>
+                        </select>
+                    </div>
+
+                    <div class="filter-group">
+                        <label for="cookingTimeFilter">Cooking Time:</label>
+                        <select id="cookingTimeFilter">
+                            <option value="">Any Cooking Time</option>
+                            <option value="15">15 minutes or less</option>
+                            <option value="30">30 minutes or less</option>
+                            <option value="60">60 minutes or less</option>
+                        </select>
+                    </div>
+
+                    <div class="filter-group">
+                        <label for="ratingFilter">Minimum Rating:</label>
+                        <select id="ratingFilter">
+                            <option value="">Any Rating</option>
+                            <option value="3">3+ Stars</option>
+                            <option value="4">4+ Stars</option>
+                            <option value="4.5">4.5+ Stars</option>
+                        </select>
+                    </div>
+
+                    <button onclick="filterRecipes()">Apply Filters</button>
+                    <button onclick="clearFilters()">Clear Filters</button>
+
+                </div>
+
+            </div>
+
+        </section>
+
+    </header>
+
+    <section class="categories">
+        <h2>Browse by Meal</h2>
+
+        <div class="category-links">
+
+            <button class="category-button active"
+                data-category="All"
+                aria-pressed="true"
+                onclick="filterCategory('All')">All</button>
+
+            <button class="category-button"
+                data-category="Breakfast"
+                aria-pressed="false"
+                onclick="filterCategory('Breakfast')">Breakfast</button>
+
+            <button class="category-button"
+                data-category="Lunch"
+                aria-pressed="false"
+                onclick="filterCategory('Lunch')">Lunch</button>
+
+            <button class="category-button"
+                data-category="Dinner"
+                aria-pressed="false"
+                onclick="filterCategory('Dinner')">Dinner</button>
+
+            <button class="category-button"
+                data-category="Dessert"
+                aria-pressed="false"
+                onclick="filterCategory('Dessert')">Dessert</button>
+
+        </div>
+    </section>
+
+    <section class="popular-recipes">
+
+        <h2>All Recipes</h2>
+
+        <p id="recipeCount" aria-live="polite"></p>
+        <p id="searchMessage" aria-live="polite"></p>
+
+        <div class="recipe-container" id="recipeContainer">
+        </div>
+
+    </section>
+
+    <footer>
+        <p>Food Swap | Share something delicious.</p>
+    </footer>
+
+    <script src="js/script.js"></script>
+
+</body>
+</html>

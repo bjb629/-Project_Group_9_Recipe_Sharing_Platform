@@ -1,0 +1,296 @@
+.community-layout,
+.profile-wrap,
+.account-wrap {
+    max-width: 1180px;
+    margin: 40px auto;
+    padding: 0 24px;
+    display: grid;
+    grid-template-columns: 260px minmax(0, 760px);
+    gap: 28px;
+    align-items: start;
+}
+
+.profile-wrap,
+.account-wrap {
+    display: block;
+    max-width: 780px;
+}
+
+.community-panel,
+.post-card {
+    background: #fff;
+    border: 1px solid #e5dfd1;
+    border-radius: 16px;
+    padding: 25px;
+    margin-bottom: 20px;
+}
+
+.side-panel {
+    position: sticky;
+    top: 20px;
+}
+
+.feed-intro h1 {
+    margin: 8px 0;
+    color: #302f20;
+    font-size: 34px;
+}
+
+.eyebrow {
+    letter-spacing: 3px;
+    font-weight: bold;
+    color: #8a806b;
+    font-size: 12px;
+}
+
+.feed {
+    min-width: 0;
+}
+
+.post-card {
+    padding: 0;
+    overflow: hidden;
+}
+
+.post-header {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 18px 20px;
+}
+
+.avatar {
+    width: 42px;
+    height: 42px;
+    border-radius: 50%;
+    background: #d6bb80;
+    color: #302f20;
+    display: grid;
+    place-items: center;
+    font-weight: bold;
+}
+
+.post-username {
+    font-weight: bold;
+    color: #302f20;
+}
+
+.post-image {
+    display: block;
+    width: 100%;
+    max-height: 600px;
+    object-fit: cover;
+    background: #f8f7f2;
+}
+
+.post-content {
+    padding: 20px;
+}
+
+.post-content h2 {
+    font-size: 24px;
+    margin: 0 0 10px;
+    color: #302f20;
+}
+
+.post-meta {
+    color: #88734c;
+    font-size: 14px;
+    margin: 8px 0;
+}
+
+.post-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin: 14px 0;
+}
+
+.post-actions button,
+.community-link,
+.submit-btn {
+    background: #d6bb80;
+    color: #302f20;
+    border: 0;
+    border-radius: 7px;
+    padding: 10px 14px;
+    font-weight: bold;
+    text-decoration: none;
+    cursor: pointer;
+}
+
+.post-actions button:hover,
+.community-link:hover,
+.submit-btn:hover {
+    filter: brightness(.95);
+}
+
+.post-actions .saved,
+.post-actions .liked {
+    background: #302f20;
+    color: white;
+}
+
+.post-section {
+    border-top: 1px solid #eee8dc;
+    padding-top: 14px;
+    margin-top: 14px;
+}
+
+.post-section h3 {
+    font-size: 16px;
+    margin: 0 0 8px;
+}
+
+.comment-list {
+    list-style: none;
+    padding: 0;
+    margin: 8px 0;
+}
+
+.comment-list li {
+    padding: 6px 0;
+    font-size: 14px;
+}
+
+.comment-form {
+    display: flex;
+    gap: 8px;
+}
+
+.comment-form input {
+    min-width: 0;
+    flex: 1;
+    padding: 10px;
+    border: 1px solid #d8d0c0;
+    border-radius: 7px;
+}
+
+.photo-controls input {
+    max-width: 100%;
+}
+
+.feedback {
+    color: #74613b;
+    font-size: 14px;
+}
+
+.account-wrap .community-panel {
+    max-width: 500px;
+    margin: 30px auto;
+}
+
+.account-tabs {
+    display: flex;
+    gap: 10px;
+    margin: 20px 0;
+}
+
+.account-tabs button {
+    padding: 10px 16px;
+    border: 1px solid #d6bb80;
+    border-radius: 7px;
+    background: #f8f7f2;
+    cursor: pointer;
+}
+
+.account-tabs button.active {
+    background: #302f20;
+    color: #fff;
+}
+
+.account-wrap form label {
+    display: block;
+    margin: 12px 0 6px;
+}
+
+.account-wrap form input {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid #d8d0c0;
+    border-radius: 7px;
+}
+
+.account-wrap .submit-btn {
+    width: 100%;
+    margin-top: 18px;
+    background: #302f20;
+    color: white;
+}
+
+.recipe-info-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+}
+
+.photo-owner-note {
+    font-size: 13px;
+    color: #807866;
+}
+
+.empty-feed {
+    background: white;
+    border: 1px solid #e5dfd1;
+    padding: 25px;
+    border-radius: 15px;
+    color: #736a58;
+}
+
+@media (max-width: 760px) {
+    .community-layout {
+        grid-template-columns: 1fr;
+    }
+
+    .side-panel {
+        position: static;
+    }
+
+    .navbar {
+        flex-direction: column;
+        gap: 12px;
+    }
+
+    .nav-links {
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 12px;
+    }
+
+    .recipe-info-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+.logout-btn {
+    background: #d6bb80;
+    color: #302f20;
+    border: 0;
+    border-radius: 7px;
+    padding: 10px 14px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.logout-btn:hover {
+    filter: brightness(.95);
+}
+
+.navbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-direction: row;
+    flex-wrap: wrap;
+}
+
+.nav-title {
+    margin: 0;
+}
+
+.nav-links {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    flex-wrap: wrap;
+}

@@ -1,79 +1,22 @@
-const recipes = [
-    {
-        id: 1,
-        title: "Pancakes",
-        image: "images/pancakes.jpg",
-        rating: 4.8,
-        mealType: "Breakfast",
-        cuisine: "American",
-        cookTime: 20,
-        difficulty: "Easy",
-        dietary: ["Vegetarian"],
-        ingredients: "eggs, milk, flour, sugar"
-    },
-    {
-        id: 2,
-        title: "Fettuccine Alfredo",
-        image: "images/pasta.jpg",
-        rating: 4.9,
-        mealType: "Dinner",
-        cuisine: "Italian",
-        cookTime: 30,
-        difficulty: "Medium",
-        dietary: ["Vegetarian"],
-        ingredients: "pasta, garlic, cream, cheese, salt, pepper"
-    },
-    {
-        id: 3,
-        title: "Chocolate Chip Cookies",
-        image: "images/cookies.jpeg",
-        rating: 4.7,
-        mealType: "Dessert",
-        cuisine: "American",
-        cookTime: 25,
-        difficulty: "Easy",
-        dietary: ["Vegetarian"],
-        ingredients: "chocolate chips, flour, eggs, sugar"
-    },
-    {
-        id: 4,
-        title: "Chicken Salad",
-        image: "images/salad.jpg",
-        rating: 4.6,
-        mealType: "Lunch",
-        cuisine: "American",
-        cookTime: 15,
-        difficulty: "Easy",
-        dietary: ["Gluten-Free"],
-        ingredients: "chicken, celery, mayonnaise, almonds"
-    },
-    {
-        id: 5,
-        title: "French Toast",
-        image: "images/french-toast.jpg",
-        rating: 4.8,
-        mealType: "Breakfast",
-        cuisine: "American",
-        cookTime: 15,
-        difficulty: "Easy",
-        dietary: ["Vegetarian"],
-        ingredients: "bread, eggs, milk, cinnamon"
-    },
-    {
-        id: 6,
-        title: "Chicken Burgers",
-        image: "images/chicken-burger.jpg",
-        rating: 4.5,
-        mealType: "Dinner",
-        cuisine: "American",
-        cookTime: 35,
-        difficulty: "Medium",
-        dietary: [],
-        ingredients: "buns, chicken, mayo, pickles, lettuce"
-    }
-];
+let recipes = [];
 
 let currentCategory = "All";
+
+async function loadRecipes() {
+    try {
+        const response = await fetch("/api/recipes");
+
+        if (!response.ok) {
+            throw new Error("Unable to load recipes.");
+        }
+
+        recipes = await response.json();
+
+        displayRecipes(recipes);
+    } catch (error) {
+        console.error(error);
+    }
+}
 
 function displayRecipes(recipeList) {
     const recipeContainer =
@@ -103,8 +46,8 @@ recipeCount.textContent = `Showing ${recipeList.length} recipe${recipeList.lengt
 
         card.innerHTML = `
             <a href="recipe-details.html?id=${recipe.id}">
-                <img src="${recipe.image}"
-                     alt="${recipe.title}">
+                <img src="${recipe.image || 'images/default-recipe.jpg'}"
+                    alt="${recipe.title}">
                 <h3>${recipe.title}</h3>
             </a>
             <p>Rating: ${recipe.rating}/5</p>
@@ -270,4 +213,4 @@ document.querySelectorAll(".filter-group select").forEach(
     }
 );
 
-displayRecipes(recipes);
+loadRecipes();
