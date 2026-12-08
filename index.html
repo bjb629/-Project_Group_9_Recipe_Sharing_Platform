@@ -32,8 +32,102 @@
 
             <div class="hero-content">
                 <div class="hero-title">
-                    <h1>Food Swap TEST</h1>
+                    <h1>Food Swap</h1>
                     <p>What's on the menu today?</p>
+                </div>
+
+                <div class="search-container">
+                    <input
+                        type="text"
+                        id="searchInput"
+                        placeholder="Find a new recipe"
+                        list="recipeSuggestions"
+                    >
+                    <datalist id="recipeSuggestions"></datalist>
+                    <button onclick="searchRecipes()">
+                        Search
+                    </button>
+                </div>
+
+                <div class="filter-container">
+                    <div class="filter-group">
+                        <label for="ingredientFilter">Ingredient:</label>
+                        <input
+                            type="text"
+                            id="ingredientFilter"
+                            placeholder="Enter an ingredient"
+                        >
+                    </div>
+
+                    <div class="filter-group">
+                        <label for="cuisineFilter">Cuisine:</label>
+                        <select id="cuisineFilter">
+                            <option value="">All Cuisines</option>
+                            <option value="American">American</option>
+                            <option value="Italian">Italian</option>
+                            <option value="Mexican">Mexican</option>
+                            <option value="Chinese">Chinese</option>
+                            <option value="Japanese">Japanese</option>
+                            <option value="Indian">Indian</option>
+                            <option value="Mediterranean">Mediterranean</option>
+                        </select>
+                    </div>
+
+                    <div class="filter-group">
+                        <label for="mealTypeFilter">Meal Type:</label>
+                        <select id="mealTypeFilter">
+                            <option value="">All Meal Types</option>
+                            <option value="Breakfast">Breakfast</option>
+                            <option value="Lunch">Lunch</option>
+                            <option value="Dinner">Dinner</option>
+                            <option value="Dessert">Dessert</option>
+                        </select>
+                    </div>
+
+                    <div class="filter-group">
+                        <label for="dietaryFilter">Dietary Restriction:</label>
+                        <select id="dietaryFilter">
+                            <option value="">All Dietary Options</option>
+                            <option value="Vegetarian">Vegetarian</option>
+                            <option value="Vegan">Vegan</option>
+                            <option value="Gluten-Free">Gluten-Free</option>
+                            <option value="Dairy-Free">Dairy-Free</option>
+                        </select>
+                    </div>
+
+                    <div class="filter-group">
+                        <label for="difficultyFilter">Difficulty:</label>
+                        <select id="difficultyFilter">
+                            <option value="">All Difficulties</option>
+                            <option value="Easy">Easy</option>
+                            <option value="Medium">Medium</option>
+                            <option value="Hard">Hard</option>
+                        </select>
+                    </div>
+
+                    <div class="filter-group">
+                        <label for="cookingTimeFilter">Cooking Time:</label>
+                        <select id="cookingTimeFilter">
+                            <option value="">Any Cooking Time</option>
+                            <option value="15">15 minutes or less</option>
+                            <option value="30">30 minutes or less</option>
+                            <option value="60">60 minutes or less</option>
+                        </select>
+                    </div>
+
+                    <div class="filter-group">
+                        <label for="ratingFilter">Minimum Rating:</label>
+                        <select id="ratingFilter">
+                            <option value="">Any Rating</option>
+                            <option value="3">3+ Stars</option>
+                            <option value="4">4+ Stars</option>
+                            <option value="4.5">4.5+ Stars</option>
+                        </select>
+                    </div>
+
+                    <button onclick="filterRecipes()">Apply Filters</button>
+                    <button onclick="clearFilters()">Clear Filters</button>
+
                 </div>
             </div>
 
@@ -49,69 +143,34 @@
     <section class="categories">
         <h2>Browse by Meal</h2>
 
-        <div class="category-links">
-            <a class="category-button" href="recipes.html">All</a>
-            <a class="category-button" href="recipes.html">Breakfast</a>
-            <a class="category-button" href="recipes.html">Lunch</a>
-            <a class="category-button" href="recipes.html">Dinner</a>
-            <a class="category-button" href="recipes.html">Dessert</a>
-        </div>
-    </section>
+      <div class="category-links">
+    <button class="category-button active" data-category="All" aria-pressed="true" onclick="filterCategory('All')">All</button>
+
+    <button class="category-button" data-category="Breakfast" aria-pressed="false" onclick="filterCategory('Breakfast')">
+        Breakfast
+    </button>
+
+    <button class="category-button" data-category="Lunch" aria-pressed="false" onclick="filterCategory('Lunch')">
+        Lunch
+    </button>
+
+    <button class="category-button" data-category="Dinner" aria-pressed="false" onclick="filterCategory('Dinner')">
+        Dinner
+    </button>
+
+    <button class="category-button" data-category="Dessert" aria-pressed="false" onclick="filterCategory('Dessert')">
+        Dessert
+    </button>
+</div>
 
     <section class="popular-recipes">
 
-        <h2>Popular Recipes</h2>
+       <h2>Popular Recipes</h2>
 
-        <div class="recipe-container">
+<p id="recipeCount" aria-live="polite"></p>
+<p id="searchMessage" aria-live="polite"></p>
 
-            <div class="recipe-card">
-                <a href="recipe-details.html?id=2">
-                    <img src="images/pancakes.jpg" alt="Pancakes">
-                    <h3>Pancakes</h3>
-                </a>
-                <p>Rating: 4.8/5</p>
-            </div>
-
-            <div class="recipe-card">
-                <a href="recipe-details.html?id=3">
-                    <img src="images/pasta.jpg" alt="Fettuccine Alfredo">
-                    <h3>Fettuccine Alfredo</h3>
-                </a>
-                <p>Rating: 4.9/5</p>
-            </div>
-
-            <div class="recipe-card">
-                <a href="recipe-details.html?id=4">
-                    <img src="images/cookies.jpeg" alt="Chocolate Chip Cookies">
-                    <h3>Chocolate Chip Cookies</h3>
-                </a>
-                <p>Rating: 4.7/5</p>
-            </div>
-
-            <div class="recipe-card">
-                <a href="recipe-details.html?id=5">
-                    <img src="images/salad.jpg" alt="Chicken Salad">
-                    <h3>Chicken Salad</h3>
-                </a>
-                <p>Rating: 4.6/5</p>
-            </div>
-
-            <div class="recipe-card">
-                <a href="recipe-details.html?id=6">
-                    <img src="images/french-toast.jpg" alt="French Toast">
-                    <h3>French Toast</h3>
-                </a>
-                <p>Rating: 4.8/5</p>
-            </div>
-
-            <div class="recipe-card">
-                <a href="recipe-details.html?id=7">
-                    <img src="images/chicken-burger.jpg" alt="Chicken Burgers">
-                    <h3>Chicken Burgers</h3>
-                </a>
-                <p>Rating: 4.5/5</p>
-            </div>
-
+        <div class="recipe-container" id="recipeContainer">
         </div>
 
     </section>
@@ -119,6 +178,8 @@
     <footer>
         <p>Food Swap | Share something delicious.</p>
     </footer>
+
+    <script src="js/script.js"></script>
 
 </body>
 </html>
