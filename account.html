@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Account - Food Swap</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+
+
+<body class="account-page"></body>
+    <header class="header">
+        <nav class="navbar">
+            <h2 class="nav-title">Food Swap</h2>
+            <ul class="nav-links">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="recipes.html">Browse Recipes</a></li>
+                <li><a href="submit-recipe.html">Submit Recipe</a></li>
+                <li><a href="favorites.html">Favorites</a></li>
+                <li><a href="profile.html">My Profile</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main class="recipe-form-container">
+        <h2>Welcome to Food Swap!</h2>
+
+        <div class="account-tabs">
+            <button type="button" id="showLogin" class="active">Login</button>
+            <button type="button" id="showSignup">Create Account</button>
+        </div>
+
+        <form id="accountForm">
+            <label for="username">Username:</label>
+            <input type="text" id="username" name="username" required>
+
+            <label for="password">Password:</label>
+            <input type="password" id="password" name="password" required>
+
+            <button type="submit">Continue</button>
+        </form>
+
+        <p id="accountMessage" aria-live="polite"></p>
+    </main>
+
+    <footer>
+        <p>Food Swap</p>
+    </footer>
+
+    <script src="js/account-community.js"></script>
+</body>
+</html>

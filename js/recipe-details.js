@@ -28,6 +28,24 @@ async function loadRecipe() {
 
         document.getElementById("recipeTitle").textContent =
     recipe.title;
+    const authorElement = document.getElementById("recipeAuthor");
+
+authorElement.replaceChildren();
+
+if (recipe.user_id && recipe.author) {
+    const authorLink = document.createElement("a");
+
+    authorLink.href = `user-profile.html?id=${recipe.user_id}`;
+    authorLink.textContent = recipe.author;
+
+    authorElement.appendChild(
+        document.createTextNode("Submitted by: ")
+    );
+
+    authorElement.appendChild(authorLink);
+} else {
+    authorElement.textContent = "Submitted by: Unknown";
+}
 
 await loadRatings();
 await loadComments();
@@ -268,3 +286,61 @@ document.getElementById("saveFavorite").addEventListener("click", async function
 });
 
 loadRecipe();
+
+async function loadRecipeCollections() {
+    try {
+        const response = await fetch("/api/collections");
+
+        if (!response.ok) {
+            return;
+        }
+
+        const collections = await response.json();
+        const select = document.getElementById("collectionSelect");
+
+        collections.forEach(collection => {
+            const option = document.createElement("option");
+            option.value = collection.id;
+            option.textContent = collection.name;
+            select.appendChild(option);
+        });
+
+        document.getElementById("collectionControls").hidden = false;
+
+    } catch (error) {
+        console.error(error);
+    }
+}
+
+loadRecipeCollections();
+document.getElementById("addToCollectionButton").addEventListener("click", async function() {
+    const collectionId = document.getElementById("collectionSelect").value;
+    const recipeId = new URLSearchParams(window.location.search).get("id");
+
+    if (!collectionId) {
+        alert("Please select a collection.");
+        return;
+    }
+
+    try {
+        const response = await fetch(`/api/collections/${collectionId}/recipes`, {
+            method: "POST",
+            headers: {
+                "Content-Type": "application/json"
+            },
+            body: JSON.stringify({ recipeId })
+        });
+
+        const data = await response.json();
+
+        if (!response.ok) {
+            alert(data.message);
+            return;
+        }
+
+        alert("Recipe added to collection!");
+
+    } catch (error) {
+        alert("Unable to add recipe to collection.");
+    }
+});

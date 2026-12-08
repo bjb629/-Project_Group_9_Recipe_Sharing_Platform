@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Profile - Food Swap</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body class="profile-page"></body>
+    <header class="header">
+        <nav class="navbar">
+            <h2 class="nav-title">Food Swap</h2>
+            <ul class="nav-links">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="recipes.html">Browse Recipes</a></li>
+                <li><a href="submit-recipe.html">Submit Recipe</a></li>
+                <li><a href="favorites.html">Favorites</a></li>
+                <li><a href="profile.html">My Profile</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main class="recipe-form-container">
+        <div class="profile-header">
+    <div class="profile-info">
+        <div class="profile-avatar">
+            &#128100;
+        </div>
+
+        <div class="profile-user">
+            <h2>My Profile</h2>
+            <p>Username: <span id="profileUsername"></span></p>
+        </div>
+    </div>
+
+    <button type="button" id="logoutButton">Logout</button>
+</div>
+
+        <section>
+            <h2>My Recipes</h2>
+            <div id="myRecipes"></div>
+        </section>
+
+        <section>
+            <h2>Ratings Received</h2>
+            <div id="myRatings"></div>
+        </section>
+
+        <section>
+    <h2>My Collections</h2>
+
+    <form id="collectionForm">
+        <label for="collectionName">Collection Name:</label>
+        <input type="text" id="collectionName" required>
+        <button type="submit">Create Collection</button>
+    </form>
+
+    <div id="myCollections"></div>
+</section>
+    </main>
+
+    <footer>
+        <p>Food Swap</p>
+    </footer>
+
+    <script src="js/profile.js"></script>
+</body>
+</html>
+

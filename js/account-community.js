@@ -1,6 +1,6 @@
 let accountMode = "login";
 
-const tabsLogin = document.getElementById("showLogin")
+const tabsLogin = document.getElementById("showLogin");
 const tabsSignup = document.getElementById("showSignup");
 const form = document.getElementById("accountForm");
 const msg = document.getElementById("accountMessage");
@@ -21,41 +21,40 @@ if (new URLSearchParams(window.location.search).get("mode") === "signup") {
     setMode("signup");
 }
 
-form.addEventListener("submit", (e) => {
+form.addEventListener("submit", async (e) => {
     e.preventDefault();
 
     const username = document.getElementById("username").value.trim();
     const password = document.getElementById("password").value;
 
-    const accounts = JSON.parse(
-        localStorage.getItem("foodSwapAccounts") || "{}"
-    );
+        try {
+        const endpoint = accountMode === "signup"
+            ? "/api/signup"
+            : "/api/login";
 
-    if (accountMode === "signup") {
-        if (accounts[username]) {
-            msg.textContent = "Username already exists.";
+        const response = await fetch(endpoint, {
+            method: "POST",
+            headers: {
+                "Content-Type": "application/json"
+            },
+            body: JSON.stringify({ username, password })
+        });
+
+        const data = await response.json();
+
+        if (!response.ok) {
+            msg.textContent = data.message;
             return;
         }
 
-        accounts[username] = { password };
-
-        localStorage.setItem(
-            "foodSwapAccounts",
-            JSON.stringify(accounts)
-        );
-    } else if (
-        !accounts[username] ||
-        accounts[username].password !== password
-    ) {
-        msg.textContent =
-            "Incorrect username or password. If new, choose Create Account.";
-        return;
+        if (accountMode === "signup") {
+            setMode("login");
+            msg.textContent = "Account created! Please log in.";
+            form.reset();
+        } else {
+            window.location.href = "profile.html";
+        }
+    } catch (error) {
+        msg.textContent = "Unable to connect to the server.";
     }
-
-    localStorage.setItem(
-        "foodSwapCurrentUser",
-        JSON.stringify({ username })
-    );
-
-    window.location.href = "community.html";
 });

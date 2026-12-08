@@ -1,11 +1,24 @@
 const Database = require("better-sqlite3");
 const path = require("path");
+const express = require("express");
+const bcrypt = require("bcrypt");
+const session = require("express-session");
 
 // Create or open the recipe database
 const db = new Database(path.join(__dirname, "recipes.db"));
 
 // Enable foreign key relationships
 db.pragma("foreign_keys = ON");
+
+// Users table
+db.exec(`
+    CREATE TABLE IF NOT EXISTS users (
+        id INTEGER PRIMARY KEY AUTOINCREMENT,
+        username TEXT NOT NULL UNIQUE,
+        password_hash TEXT NOT NULL,
+        created_at DATETIME DEFAULT CURRENT_TIMESTAMP
+    );
+`);
 
 // Main recipes table
 db.exec(`
@@ -103,5 +116,35 @@ db.exec(`
 console.log("Recipe database initialized successfully!");
 console.log("Database tables created successfully.");
 
+
+const recipeColumns = db.prepare("PRAGMA table_info(recipes)").all();
+
+if (!recipeColumns.some(column => column.name === "user_id")) {
+    db.exec(`
+        ALTER TABLE recipes
+        ADD COLUMN user_id INTEGER REFERENCES users(id) ON DELETE SET NULL;
+    `);
+}
+
+db.exec(`
+    CREATE TABLE IF NOT EXISTS collections (
+        id INTEGER PRIMARY KEY AUTOINCREMENT,
+        user_id INTEGER NOT NULL,
+        name TEXT NOT NULL,
+        created_at DATETIME DEFAULT CURRENT_TIMESTAMP,
+        FOREIGN KEY (user_id) REFERENCES users(id) ON DELETE CASCADE
+    );
+`);
+
+
+db.exec(`
+    CREATE TABLE IF NOT EXISTS collection_recipes (
+        collection_id INTEGER NOT NULL,
+        recipe_id INTEGER NOT NULL,
+        PRIMARY KEY (collection_id, recipe_id),
+        FOREIGN KEY (collection_id) REFERENCES collections(id) ON DELETE CASCADE,
+        FOREIGN KEY (recipe_id) REFERENCES recipes(id) ON DELETE CASCADE
+    );
+`);
 
 db.close();

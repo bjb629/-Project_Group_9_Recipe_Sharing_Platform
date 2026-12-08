@@ -48,9 +48,22 @@
            <div class="recipe-heading">
     <h1 id="recipeTitle"></h1>
     <p id="recipeRating"></p>
+    <p id="recipeAuthor"></p>
 
     <button type="button" id="saveFavorite">Save to Favorites</button>
     <p id="favoriteMessage"></p>
+
+    <div id="collectionControls" hidden>
+    <label for="collectionSelect">Save to Collection:</label>
+
+    <select id="collectionSelect">
+        <option value="">Select a collection</option>
+    </select>
+
+    <button type="button" id="addToCollectionButton">
+        Add to Collection
+    </button>
+</div>
 </div>
 
             <img id="recipeImage" src="" alt="" class="details-image">
