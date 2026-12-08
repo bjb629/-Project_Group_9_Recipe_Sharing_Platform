@@ -10,7 +10,28 @@ async function loadRecipes() {
             throw new Error("Unable to load recipes.");
         }
 
-        recipes = await response.json();
+        const allRecipes = await response.json();
+
+        const isHomePage =
+            window.location.pathname.endsWith("index.html") ||
+            window.location.pathname === "/";
+
+        if (isHomePage) {
+            const popularTitles = [
+                "Pancakes",
+                "Fettuccine Alfredo",
+                "Chocolate Chip Cookies",
+                "Chicken Salad",
+                "French Toast",
+                "Chicken Burgers"
+            ];
+
+            recipes = allRecipes.filter(function(recipe) {
+                return popularTitles.includes(recipe.title);
+            });
+        } else {
+            recipes = allRecipes;
+        }
 
         displayRecipes(recipes);
     } catch (error) {
