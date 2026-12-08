@@ -19,7 +19,7 @@ app.post("/api/recipes", (req, res) => {
     const recipe = req.body;
 
     if (!recipe.title || !recipe.ingredients || !recipe.instructions ||
-        !recipe.cookTime || !recipe.difficulty || !recipe.mealType) {
+    !recipe.cookTime || !recipe.difficulty || !recipe.mealType || !recipe.cuisine) {
         return res.status(400).json({
             message: "Please fill out all required fields."
         });
@@ -32,11 +32,11 @@ app.post("/api/recipes", (req, res) => {
     }
 
     try {
-        const saveRecipe = db.transaction(function() {
-            const result = db.prepare(`
-                INSERT INTO recipes (title, meal_type)
-                VALUES (?, ?)
-            `).run(recipe.title, recipe.mealType);
+    const saveRecipe = db.transaction(function() {
+        const result = db.prepare(`
+            INSERT INTO recipes (title, meal_type, cuisine)
+            VALUES (?, ?, ?)
+        `).run(recipe.title, recipe.mealType, recipe.cuisine);
 
             const recipeId = result.lastInsertRowid;
 

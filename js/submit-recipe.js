@@ -8,13 +8,14 @@ document.getElementById("recipeForm").addEventListener("submit", async function(
     const cookTime = document.getElementById("cookTime").value;
     const difficulty = document.getElementById("difficulty").value;
     const mealType = document.getElementById("mealType").value;
+    const cuisine = document.getElementById("cuisine").value;
     
 const dietary = Array.from(document.querySelectorAll('input[name="dietary"]:checked')).map(function(checkbox) {
     return checkbox.value;
 });
 
 
-    if (!title || !ingredients || !instructions || !cookTime || !difficulty || !mealType) {
+    if (!title || !ingredients || !instructions || !cookTime || !difficulty || !mealType || !cuisine) {
         alert("Please fill out all required fields.");
         return;
     }
@@ -31,6 +32,7 @@ const dietary = Array.from(document.querySelectorAll('input[name="dietary"]:chec
         cookTime: Number(cookTime),
         difficulty,
         mealType,
+        cuisine,
         dietary
     };
 
